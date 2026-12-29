@@ -1,0 +1,1 @@
+import{h}from './dom.js';import{O}from './ortam.js';export function hakkindaEkrani(){const{t,ekle}= O;const kok = h('div.sayfa.hakkinda',h('header.sayfa-bas',h('h1',{tabindex: '-1'},t('hakkinda.baslik'))),h('div.hakkinda-metin',h('p',t('hakkinda.p1')),h('p',t('hakkinda.p2'))),ekle.alt({hakkinda: false}));return{kok,baslik: t('hakkinda.baslik')};}

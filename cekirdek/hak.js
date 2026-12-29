@@ -1,0 +1,2 @@
+import{suz}from './suzgec.js';function hakDonemi({yariyil}){if(yariyil === null || yariyil === undefined || yariyil === '')return null;const sayi = Number(yariyil);if(!Number.isInteger(sayi)|| sayi < 1)throw new TypeError(`Yarıyıl sayı olmalı: ${yariyil}`);return sayi % 2 ? 'Güz' : 'Bahar';}
+export function hakDersleri(veri,hak){const donem = hakDonemi(hak);const{uygun,bilinmiyor}= suz(veri.dersler,{listeler:[hak.liste],donemler: donem ?[donem]:[]});return{secmeli: uygun.filter((ders)=> !ders.zorunlu),zorunlu: uygun.filter((ders)=> ders.zorunlu),bilinmiyor,};}

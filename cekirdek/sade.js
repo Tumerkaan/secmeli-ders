@@ -1,0 +1,7 @@
+export function sadelestir(metin){if(metin === null || metin === undefined)return '';return String(metin).normalize('NFKD').replace(/\p{M}+/gu,'').toLowerCase().replace(/ı/g,'i');}
+const KELIME = /([\p{L}\p{N}\p{M}]{2,})['’][\p{L}\p{M}]{1,6}|([\p{L}\p{N}\p{M}]+)/gu;const BITISIK_KOD = /^([a-z]{2,5})(\d{3,4})$/;export function kelimeler(metin){const liste =[];for(const bulunan of String(metin ?? '').matchAll(KELIME)){const kelime = bulunan[1]?? bulunan[2];const k = sadelestir(kelime);if(!k)continue;const yer ={bas: bulunan.index,son: bulunan.index + kelime.length};const kod = BITISIK_KOD.exec(k);if(kod)liste.push({k: kod[1],...yer},{k: kod[2],...yer});else liste.push({k,...yer});}
+return liste;}
+const EK = /^(?:e?s|li|lu|(?:l[ae]r)?(?:s?[iu])?(?:n?[iu]n|[yn]?[aeiu]|n?[dt][ae]n?(?:ki)?|y?l[ae])?)$/;const YUMUSAMA ={k: 'g',p: 'b'};function kalan(kok,kelime){if(/^\d+$/.test(kok))return null;if(kelime.startsWith(kok))return kelime.slice(kok.length);const yumusak = YUMUSAMA[kok.at(-1)];if(yumusak && kok.length >= 5 && kelime.startsWith(kok.slice(0,-1)+ yumusak)){return kelime.slice(kok.length);}
+return null;}
+export function kelimeUyar(aranan,metindeki){if(aranan[0]!== metindeki[0])return false;return cekimiMi(aranan,metindeki)||(aranan.length >= 5 && kalan(aranan,metindeki)!== null);}
+export function cekimiMi(a,b){if(a === b)return true;if(a[0]!== b[0])return false;const[kok,kelime]= a.length <= b.length ?[a,b]:[b,a];if(kok.length <= 3)return false;const ek = kalan(kok,kelime);return ek !== null && EK.test(ek);}

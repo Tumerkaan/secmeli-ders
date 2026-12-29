@@ -1,0 +1,1 @@
+try{var k = JSON.parse(localStorage.getItem('secmeli-ders.ek')|| '{}').tema;document.documentElement.dataset.tema = k ||(matchMedia('(prefers-color-scheme: dark)').matches ? 'koyu' : 'acik');}catch(e){}
